@@ -125,6 +125,7 @@ img { max-width: 100%; display: block; }
 .hero-title {
   font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 900;
   line-height: 1.05; margin-bottom: 28px;
+  letter-spacing: 4px;
 }
 .hero-subtitle {
   font-size: 18px; color: var(--gray); max-width: 540px;
