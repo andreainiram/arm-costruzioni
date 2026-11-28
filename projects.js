@@ -74,8 +74,8 @@ window.PROJECTS = [
     descrizione: ""
   },
   {
-    slug: "carclinc-avigliana",
-    titolo: "Carclinc Avigliana",
+    slug: "carclinic-avigliana",
+    titolo: "Carclinic Avigliana",
     tipo: "commerciale",
     stato: "consegnato",
     foto: 13,
