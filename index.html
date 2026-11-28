@@ -187,75 +187,26 @@
         <h2 class="section-title">I nostri <span class="gold">progetti</span></h2>
         <p class="section-desc">Una selezione dei lavori che ci rendono più orgogliosi.</p>
       </div>
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-img" style="background: linear-gradient(135deg, #2a2a1e 0%, #3a3020 100%);">
-            <div class="project-overlay">
-              <span class="project-cat">Residenziale</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>Villa Privata — Milano</h3>
-            <p>Costruzione chiavi in mano di villa bifamiliare con piscina e giardino.</p>
-          </div>
+
+      <!-- Filtri -->
+      <div class="projects-filters">
+        <div class="filter-group" data-filter="tipo">
+          <span class="filter-label">Tipologia</span>
+          <button class="filter-btn active" data-value="all">Tutti</button>
+          <button class="filter-btn" data-value="residenziale">Residenziale</button>
+          <button class="filter-btn" data-value="commerciale">Commerciale</button>
         </div>
-        <div class="project-card">
-          <div class="project-img" style="background: linear-gradient(135deg, #1e2a2a 0%, #1a2830 100%);">
-            <div class="project-overlay">
-              <span class="project-cat">Commerciale</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>Centro Uffici — Torino</h3>
-            <p>Complesso direzionale di 4.500 m² con certificazione energetica classe A.</p>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-img" style="background: linear-gradient(135deg, #2a1e1e 0%, #301e20 100%);">
-            <div class="project-overlay">
-              <span class="project-cat">Restauro</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>Palazzo Storico — Genova</h3>
-            <p>Restauro conservativo di palazzo del '700 con mantenimento degli affreschi originali.</p>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-img" style="background: linear-gradient(135deg, #1e2220 0%, #202a22 100%);">
-            <div class="project-overlay">
-              <span class="project-cat">Residenziale</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>Complesso Residenziale — Bergamo</h3>
-            <p>12 unità abitative in classe A+ con spazi comuni e parcheggio interrato.</p>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-img" style="background: linear-gradient(135deg, #28221a 0%, #2a2820 100%);">
-            <div class="project-overlay">
-              <span class="project-cat">Industriale</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>Capannone Industriale — Brescia</h3>
-            <p>Struttura industriale prefabbricata 8.000 m² con uffici integrati.</p>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-img" style="background: linear-gradient(135deg, #1a2028 0%, #202028 100%);">
-            <div class="project-overlay">
-              <span class="project-cat">Ristrutturazione</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <h3>Appartamento Luxury — Como</h3>
-            <p>Ristrutturazione integrale con finiture di lusso e vista lago.</p>
-          </div>
+        <div class="filter-group" data-filter="stato">
+          <span class="filter-label">Stato</span>
+          <button class="filter-btn active" data-value="all">Tutti</button>
+          <button class="filter-btn" data-value="in-corso">In corso</button>
+          <button class="filter-btn" data-value="consegnato">Consegnati</button>
         </div>
       </div>
     </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+    <p class="projects-empty" hidden>Nessun progetto corrisponde ai filtri selezionati.</p>
   </section>
 
   <!-- CONTATTI -->
@@ -368,6 +319,7 @@
     </div>
   </footer>
 
+  <script src="projects.js"></script>
   <script>
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
@@ -398,6 +350,35 @@
         e.target.reset();
       }, 3000);
     }
+
+    // Project grid (dati in projects.js)
+    document.getElementById('projectsGrid').innerHTML = PROJECTS.map(p => `
+      <a class="project-tile" href="progetto.html?p=${p.slug}" data-tipo="${p.tipo}" data-stato="${p.stato}">
+        <div class="project-img" style="background-image: ${projectBg(p, true)};"></div>
+        <div class="project-overlay">
+          <div class="project-tags">${projectTags(p)}</div>
+          <h3>${p.titolo}</h3>
+        </div>
+      </a>`).join('');
+
+    // Project filters
+    const activeFilters = { tipo: 'all', stato: 'all' };
+    document.querySelectorAll('.filter-group').forEach(group => {
+      group.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilters[group.dataset.filter] = btn.dataset.value;
+          let visible = 0;
+          document.querySelectorAll('.project-tile').forEach(tile => {
+            const show = ['tipo', 'stato'].every(k => activeFilters[k] === 'all' || tile.dataset[k] === activeFilters[k]);
+            tile.hidden = !show;
+            if (show) visible++;
+          });
+          document.querySelector('.projects-empty').hidden = visible > 0;
+        });
+      });
+    });
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {

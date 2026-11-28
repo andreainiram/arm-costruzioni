@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progetto — ARM Costruzioni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-project">
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96" fill="none">
+          <polygon points="50,6 94,91 6,91" stroke="#C4982A" stroke-width="5" fill="none" stroke-linejoin="miter"/>
+          <line x1="21" y1="63" x2="79" y2="63" stroke="#C4982A" stroke-width="5"/>
+          <line x1="50" y1="63" x2="50" y2="91" stroke="#C4982A" stroke-width="5"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">ARM</span>
+          <span class="logo-sub">COSTRUZIONI</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#chi-siamo">Chi Siamo</a></li>
+        <li><a href="index.html#servizi">Servizi</a></li>
+        <li><a href="index.html#progetti">Progetti</a></li>
+        <li><a href="index.html#contatti" class="nav-cta">Contattaci</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="project">
+    <!-- HERO -->
+    <header class="pj-hero">
+      <div class="pj-hero-img" id="pjHeroImg"></div>
+      <div class="pj-hero-content container">
+        <a href="index.html#progetti" class="pj-back">&larr; Tutti i progetti</a>
+        <div class="project-tags" id="pjTags"></div>
+        <h1 class="pj-title" id="pjTitle"></h1>
+      </div>
+    </header>
+
+    <!-- DESCRIZIONE + SCHEDA -->
+    <section class="section pj-body">
+      <div class="container pj-grid">
+        <div class="pj-desc" id="pjDesc"></div>
+        <dl class="pj-facts" id="pjFacts"></dl>
+      </div>
+    </section>
+
+    <!-- GALLERIA -->
+    <section class="pj-gallery-wrap" id="pjGalleryWrap">
+      <div class="pj-gallery" id="pjGallery"></div>
+    </section>
+
+    <!-- PREV / NEXT -->
+    <nav class="pj-nav container" id="pjNav"></nav>
+  </main>
+
+  <!-- CTA -->
+  <section class="section section-dark pj-cta">
+    <div class="container">
+      <h2 class="section-title">Hai un <span class="gold">progetto</span> in mente?</h2>
+      <a href="index.html#contatti" class="btn btn-primary">Contattaci</a>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Chiudi">&times;</button>
+    <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Foto precedente">&#8249;</button>
+    <img id="lbImg" alt="">
+    <button class="lb-arrow lb-next" id="lbNext" aria-label="Foto successiva">&#8250;</button>
+    <div class="lb-count" id="lbCount"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96" fill="none">
+            <polygon points="50,6 94,91 6,91" stroke="#C4982A" stroke-width="5" fill="none" stroke-linejoin="miter"/>
+            <line x1="21" y1="63" x2="79" y2="63" stroke="#C4982A" stroke-width="5"/>
+            <line x1="50" y1="63" x2="50" y2="91" stroke="#C4982A" stroke-width="5"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-name">ARM</span>
+            <span class="logo-sub">COSTRUZIONI</span>
+          </div>
+        </a>
+        <nav class="footer-nav">
+          <a href="index.html#chi-siamo">Chi Siamo</a>
+          <a href="index.html#servizi">Servizi</a>
+          <a href="index.html#progetti">Progetti</a>
+          <a href="index.html#contatti">Contatti</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ARM Costruzioni. Tutti i diritti riservati.</p>
+        <p>P.IVA 00000000000</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script>
+    // Menu mobile
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+      toggle.classList.toggle('open');
+    });
+
+    // Progetto richiesto
+    const slug = new URLSearchParams(location.search).get('p');
+    const idx = PROJECTS.findIndex(p => p.slug === slug);
+    if (idx === -1) location.replace('index.html#progetti');
+    const p = PROJECTS[idx];
+
+    document.title = p.titolo + ' — ARM Costruzioni';
+    document.getElementById('pjHeroImg').style.backgroundImage = projectBg(p, false);
+    if (!p.foto) document.querySelector('.pj-hero').classList.add('no-photo');
+    document.getElementById('pjTags').innerHTML = projectTags(p);
+    document.getElementById('pjTitle').textContent = p.titolo;
+
+    // Descrizione
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    document.getElementById('pjDesc').innerHTML = p.descrizione
+      ? p.descrizione.trim().split(/\n\s*\n/).map(t => '<p>' + esc(t) + '</p>').join('')
+      : '';
+
+    // Scheda progetto (i campi vuoti non vengono mostrati)
+    const facts = [
+      ['Anno', p.anno], ['Luogo', p.luogo], ['Architetto', p.architetto], ['Cliente', p.cliente],
+      ['Tipologia', PROJECT_LABELS[p.tipo]], ['Stato', PROJECT_LABELS[p.stato]]
+    ].filter(f => f[1]);
+    document.getElementById('pjFacts').innerHTML =
+      facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('');
+    if (!p.descrizione) document.querySelector('.pj-grid').classList.add('no-desc');
+
+    // Galleria
+    const photos = Array.from({ length: p.foto }, (_, i) => i + 1);
+    if (photos.length === 0) {
+      document.getElementById('pjGalleryWrap').hidden = true;
+    } else {
+      document.getElementById('pjGallery').innerHTML = photos.map((n, i) =>
+        '<button class="pj-photo" data-i="' + i + '" aria-label="Apri foto ' + n + '">' +
+        '<img src="' + projectImg(p, n, true) + '" alt="' + esc(p.titolo) + ' — foto ' + n + '" loading="lazy"></button>'
+      ).join('');
+    }
+
+    // Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let current = 0;
+    function show(i) {
+      current = (i + photos.length) % photos.length;
+      lbImg.src = projectImg(p, photos[current], false);
+      lbImg.alt = p.titolo + ' — foto ' + photos[current];
+      document.getElementById('lbCount').textContent = (current + 1) + ' / ' + photos.length;
+    }
+    function open(i) { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+    function close() { lb.hidden = true; document.body.style.overflow = ''; }
+    document.querySelectorAll('.pj-photo').forEach(b => b.addEventListener('click', () => open(+b.dataset.i)));
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', () => show(current - 1));
+    document.getElementById('lbNext').addEventListener('click', () => show(current + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    if (photos.length < 2) document.querySelectorAll('.lb-arrow').forEach(b => b.hidden = true);
+
+    // Progetto precedente / successivo
+    const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+    const next = PROJECTS[(idx + 1) % PROJECTS.length];
+    document.getElementById('pjNav').innerHTML =
+      '<a href="progetto.html?p=' + prev.slug + '" class="pj-nav-link"><span>&larr; Precedente</span><strong>' + esc(prev.titolo) + '</strong></a>' +
+      '<a href="progetto.html?p=' + next.slug + '" class="pj-nav-link pj-nav-next"><span>Successivo &rarr;</span><strong>' + esc(next.titolo) + '</strong></a>';
+  </script>
+
+</body>
+</html>

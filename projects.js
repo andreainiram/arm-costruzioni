@@ -1,0 +1,145 @@
+/*
+ * ELENCO PROGETTI — unica fonte per la griglia in home e per le pagine di dettaglio.
+ *
+ * Per ogni progetto:
+ *   slug        nome della cartella in img/progetti/ e indirizzo della pagina (progetto.html?p=slug)
+ *   tipo        "residenziale" | "commerciale"
+ *   stato       "in-corso" | "consegnato"
+ *   foto        quante foto ci sono in img/progetti/<slug>/ (01.jpg, 02.jpg, ...). 0 = nessuna foto
+ *   copertina   numero della foto da usare come copertina (default 1)
+ *   anno, luogo, architetto, cliente, descrizione
+ *               lasciare "" per nascondere il campo nella pagina
+ *               (descrizione: separare i paragrafi con una riga vuota)
+ */
+window.PROJECTS = [
+  {
+    slug: "moku-moku-key-omakase",
+    titolo: "Moku Moku Bakery e Key Omakase",
+    tipo: "commerciale",
+    stato: "in-corso",
+    foto: 0,
+    anno: "",
+    luogo: "",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "arden-studio",
+    titolo: "Arden Studio",
+    tipo: "commerciale",
+    stato: "consegnato",
+    foto: 0,
+    anno: "",
+    luogo: "",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "borgata-bessen-basso",
+    titolo: "Borgata Bessen Basso",
+    tipo: "residenziale",
+    stato: "consegnato",
+    foto: 6,
+    copertina: 1,
+    anno: "",
+    luogo: "",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "villa-san-vito-torino",
+    titolo: "Villa San Vito Torino",
+    tipo: "residenziale",
+    stato: "consegnato",
+    foto: 0,
+    anno: "",
+    luogo: "Torino",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "ilmed",
+    titolo: "Ilmed",
+    tipo: "commerciale",
+    stato: "in-corso",
+    foto: 0,
+    anno: "",
+    luogo: "",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "carclinc-avigliana",
+    titolo: "Carclinc Avigliana",
+    tipo: "commerciale",
+    stato: "consegnato",
+    foto: 13,
+    copertina: 9,
+    anno: "",
+    luogo: "Avigliana (TO)",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "alloggio-design-torino",
+    titolo: "Alloggio Design Torino",
+    tipo: "residenziale",
+    stato: "consegnato",
+    foto: 0,
+    anno: "",
+    luogo: "Torino",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  },
+  {
+    slug: "cima-bosco",
+    titolo: "Cima Bosco",
+    tipo: "residenziale",
+    stato: "in-corso",
+    foto: 1,
+    copertina: 1,
+    anno: "",
+    luogo: "",
+    architetto: "",
+    cliente: "",
+    descrizione: ""
+  }
+];
+
+window.PROJECT_LABELS = {
+  residenziale: "Residenziale",
+  commerciale: "Commerciale",
+  "in-corso": "In corso",
+  consegnato: "Consegnato"
+};
+
+window.projectImg = function (p, n, thumb) {
+  const num = String(n).padStart(2, "0");
+  return "img/progetti/" + p.slug + "/" + (thumb ? "thumb/" : "") + num + ".jpg";
+};
+
+window.projectTags = function (p) {
+  const L = window.PROJECT_LABELS;
+  return '<span class="tag tag-tipo">' + L[p.tipo] + '</span>' +
+    '<span class="tag tag-stato tag-' + p.stato + '">' +
+    (p.stato === "in-corso" ? '<span class="tag-live"></span>' : "") + L[p.stato] + '</span>';
+};
+
+// Sfondo di riserva per i progetti ancora senza foto
+window.PROJECT_FALLBACK = [
+  "#2a2a1e,#3a3020", "#1e2a2a,#1a2830", "#2a1e1e,#301e20", "#1e2220,#202a22",
+  "#28221a,#2a2820", "#1a2028,#202028", "#262019,#33291a", "#1d2326,#26303a"
+];
+window.projectBg = function (p, thumb) {
+  if (p.foto > 0) return "url('" + window.projectImg(p, p.copertina || 1, thumb) + "')";
+  const i = window.PROJECTS.indexOf(p) % window.PROJECT_FALLBACK.length;
+  const c = window.PROJECT_FALLBACK[i].split(",");
+  return "linear-gradient(135deg, " + c[0] + " 0%, " + c[1] + " 100%)";
+};
