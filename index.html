@@ -30,8 +30,8 @@
       </button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#chi-siamo">Chi Siamo</a></li>
-        <li><a href="#servizi">Servizi</a></li>
         <li><a href="#progetti">Progetti</a></li>
+        <li><a href="#servizi">Servizi</a></li>
         <li><a href="#contatti" class="nav-cta">Contattaci</a></li>
       </ul>
     </div>
@@ -112,8 +112,38 @@
     </div>
   </section>
 
+  <!-- PROGETTI -->
+  <section class="section section-dark" id="progetti">
+    <div class="container">
+      <div class="section-header centered">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">I nostri <span class="gold">progetti</span></h2>
+        <p class="section-desc">Una selezione dei lavori che ci rendono più orgogliosi.</p>
+      </div>
+
+      <!-- Filtri -->
+      <div class="projects-filters">
+        <div class="filter-group" data-filter="tipo">
+          <span class="filter-label">Tipologia</span>
+          <button class="filter-btn active" data-value="all">Tutti</button>
+          <button class="filter-btn" data-value="residenziale">Residenziale</button>
+          <button class="filter-btn" data-value="commerciale">Commerciale</button>
+        </div>
+        <div class="filter-group" data-filter="stato">
+          <span class="filter-label">Stato</span>
+          <button class="filter-btn active" data-value="all">Tutti</button>
+          <button class="filter-btn" data-value="in-corso">In corso</button>
+          <button class="filter-btn" data-value="consegnato">Consegnati</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+    <p class="projects-empty" hidden>Nessun progetto corrisponde ai filtri selezionati.</p>
+  </section>
+
   <!-- SERVIZI -->
-  <section class="section section-dark" id="servizi">
+  <section class="section" id="servizi">
     <div class="container">
       <div class="section-header centered">
         <span class="section-label">Cosa facciamo</span>
@@ -179,36 +209,6 @@
     </div>
   </section>
 
-  <!-- PROGETTI -->
-  <section class="section" id="progetti">
-    <div class="container">
-      <div class="section-header centered">
-        <span class="section-label">Portfolio</span>
-        <h2 class="section-title">I nostri <span class="gold">progetti</span></h2>
-        <p class="section-desc">Una selezione dei lavori che ci rendono più orgogliosi.</p>
-      </div>
-
-      <!-- Filtri -->
-      <div class="projects-filters">
-        <div class="filter-group" data-filter="tipo">
-          <span class="filter-label">Tipologia</span>
-          <button class="filter-btn active" data-value="all">Tutti</button>
-          <button class="filter-btn" data-value="residenziale">Residenziale</button>
-          <button class="filter-btn" data-value="commerciale">Commerciale</button>
-        </div>
-        <div class="filter-group" data-filter="stato">
-          <span class="filter-label">Stato</span>
-          <button class="filter-btn active" data-value="all">Tutti</button>
-          <button class="filter-btn" data-value="in-corso">In corso</button>
-          <button class="filter-btn" data-value="consegnato">Consegnati</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="projects-grid" id="projectsGrid"></div>
-    <p class="projects-empty" hidden>Nessun progetto corrisponde ai filtri selezionati.</p>
-  </section>
-
   <!-- CONTATTI -->
   <section class="section section-dark" id="contatti">
     <div class="container">
@@ -226,8 +226,19 @@
               </svg>
             </div>
             <div>
-              <strong>Sede</strong>
-              <span>Corso Re Umberto 54, 10128 Torino TO</span>
+              <strong>Sede Legale</strong>
+              <span>Corso Re Umberto 54, 10128 Torino</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Sede Operativa</strong>
+              <span>Via Monte di Pietà 1, 10121 Torino</span>
             </div>
           </div>
           <div class="contact-item">
@@ -307,14 +318,14 @@
         </a>
         <nav class="footer-nav">
           <a href="#chi-siamo">Chi Siamo</a>
-          <a href="#servizi">Servizi</a>
           <a href="#progetti">Progetti</a>
+          <a href="#servizi">Servizi</a>
           <a href="#contatti">Contatti</a>
         </nav>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2025 ARM Costruzioni. Tutti i diritti riservati.</p>
-        <p>P.IVA 00000000000</p>
+        <p>P.IVA 09579810012 &middot; Sede legale: Corso Re Umberto 54, 10128 Torino</p>
       </div>
     </div>
   </footer>
