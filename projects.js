@@ -80,7 +80,7 @@ window.PROJECTS = [
     stato: "consegnato",
     foto: 13,
     copertina: 9,
-    anno: "",
+    anno: "2024",
     luogo: "Avigliana (TO)",
     architetto: "",
     cliente: "",
