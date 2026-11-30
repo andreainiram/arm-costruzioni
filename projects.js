@@ -54,7 +54,7 @@ window.PROJECTS = [
     titolo: "Villa San Vito Torino",
     tipo: "residenziale",
     stato: "consegnato",
-    foto: 6,
+    foto: 10,
     copertina: 1,
     anno: "",
     luogo: "Torino",

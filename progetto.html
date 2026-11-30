@@ -150,12 +150,17 @@
 
     // Galleria
     const photos = Array.from({ length: p.foto }, (_, i) => i + 1);
-    if (photos.length === 0) {
+    // con una sola foto basta la copertina in alto
+    if (photos.length < 2) {
       document.getElementById('pjGalleryWrap').hidden = true;
     } else {
       document.getElementById('pjGallery').innerHTML = photos.map((n, i) =>
         '<button class="pj-photo" data-i="' + i + '" aria-label="Apri foto ' + n + '">' +
-        '<img src="' + projectImg(p, n, true) + '" alt="' + esc(p.titolo) + ' — foto ' + n + '" loading="lazy"></button>'
+        '<img src="' + projectImg(p, n, true) + '"' +
+        ' srcset="' + projectImg(p, n, true) + ' 800w, ' + projectImg(p, n, false) + ' 1600w"' +
+        // l'ultima foto, se resta sola nella riga, è a tutta larghezza
+        ' sizes="' + (i === photos.length - 1 && i % 3 === 0 && i > 0 ? '100vw' : '(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 33vw') + '"' +
+        ' alt="' + esc(p.titolo) + ' — foto ' + n + '" loading="lazy"></button>'
       ).join('');
     }
 
