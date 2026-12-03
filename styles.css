@@ -365,6 +365,8 @@ img { max-width: 100%; display: block; }
   letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
 }
 .contact-item span { font-size: 15px; color: var(--gray); }
+.contact-link { transition: color 0.2s; }
+.contact-link:hover { color: var(--gold); }
 
 .contact-form { display: flex; flex-direction: column; gap: 20px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
