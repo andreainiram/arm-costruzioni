@@ -330,6 +330,7 @@ img { max-width: 100%; display: block; }
 .pj-facts dd { font-size: 16px; color: var(--white); }
 
 .pj-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.pj-gallery.pj-gallery-two { grid-template-columns: repeat(2, 1fr); }
 .pj-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; border: 0; padding: 0; background: var(--dark-3); cursor: zoom-in; }
 .pj-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, opacity 0.3s; }
 .pj-photo:hover img { transform: scale(1.04); opacity: 0.9; }
@@ -475,7 +476,7 @@ img { max-width: 100%; display: block; }
 
 @media (max-width: 480px) {
   .projects-grid { grid-template-columns: 1fr; }
-  .pj-gallery { grid-template-columns: 1fr; }
+  .pj-gallery, .pj-gallery.pj-gallery-two { grid-template-columns: 1fr; }
   .pj-photo:last-child:nth-child(2n+1):not(:first-child) { aspect-ratio: 4 / 3; }
   .lightbox img { max-width: 100vw; }
   .lb-arrow { font-size: 44px; padding: 12px; }

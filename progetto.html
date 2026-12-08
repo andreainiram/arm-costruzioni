@@ -157,6 +157,7 @@
     } else if (photos.length === 1) {
       document.getElementById('pjGalleryWrap').hidden = true;
     } else {
+      if (photos.length === 2) document.getElementById('pjGallery').classList.add('pj-gallery-two');
       document.getElementById('pjGallery').innerHTML = photos.map((n, i) =>
         '<button class="pj-photo" data-i="' + i + '" aria-label="Apri foto ' + n + '">' +
         '<img src="' + projectImg(p, n, true) + '"' +

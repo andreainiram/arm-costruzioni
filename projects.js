@@ -108,7 +108,7 @@ Completano gli ambienti il guardaroba con armadietti personali, le pareti rivest
     titolo: "Cima Bosco",
     tipo: "residenziale",
     stato: "in-corso",
-    foto: 1,
+    foto: 2,
     copertina: 1,
     anno: "",
     luogo: "",
