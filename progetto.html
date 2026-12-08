@@ -151,7 +151,10 @@
     // Galleria
     const photos = Array.from({ length: p.foto }, (_, i) => i + 1);
     // con una sola foto basta la copertina in alto
-    if (photos.length < 2) {
+    if (photos.length === 0) {
+      // nessuna foto: fascia "Foto Coming Soon" al posto della galleria
+      document.getElementById('pjGallery').outerHTML = '<div class="pj-soon">' + PHOTO_SOON + '</div>';
+    } else if (photos.length === 1) {
       document.getElementById('pjGalleryWrap').hidden = true;
     } else {
       document.getElementById('pjGallery').innerHTML = photos.map((n, i) =>

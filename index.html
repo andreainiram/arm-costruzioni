@@ -358,6 +358,7 @@
     document.getElementById('projectsGrid').innerHTML = PROJECTS.map(p => `
       <a class="project-tile" href="progetto.html?p=${p.slug}" data-tipo="${p.tipo}" data-stato="${p.stato}">
         <div class="project-img" style="background-image: ${projectBg(p, true)};"></div>
+        ${p.foto ? '' : PHOTO_SOON}
         <div class="project-overlay">
           <div class="project-tags">${projectTags(p)}</div>
           <h3>${p.titolo}</h3>
