@@ -75,19 +75,19 @@ window.PROJECTS = [
     descrizione: ""
   },
   {
-    slug: "carclinic-avigliana",
-    titolo: "Carclinic Avigliana",
+    slug: "uffici-avigliana",
+    titolo: "Uffici Avigliana",
     tipo: "commerciale",
     stato: "consegnato",
-    foto: 13,
-    copertina: 9,
+    foto: 12,
+    copertina: 1,
     anno: "2024",
     luogo: "Avigliana (TO)",
     architetto: "",
     cliente: "",
-    descrizione: `Realizzazione della nuova sede Carclinic ad Avigliana: un ambiente di lavoro pensato secondo le migliori pratiche per il benessere e la produttività del personale.
+    descrizione: `Realizzazione di una nuova sede direzionale ad Avigliana: un ambiente di lavoro pensato secondo le migliori pratiche per il benessere e la produttività del personale.
 
-Il cuore del progetto è un ampio open space luminoso, con le postazioni affacciate sulle vetrate e una palette di grigi e verde oliva che richiama l'identità del marchio. Pareti vetrate delimitano sale riunioni e uffici senza sacrificare la luce naturale, mentre le phone booth offrono spazi raccolti per chiamate e lavoro concentrato.
+Il cuore del progetto è un ampio open space luminoso, con le postazioni affacciate sulle vetrate e una palette calda di grigi e verde oliva. Pareti vetrate delimitano sale riunioni e uffici senza sacrificare la luce naturale, mentre le phone booth offrono spazi raccolti per chiamate e lavoro concentrato.
 
 Completano gli ambienti il guardaroba con armadietti personali, le pareti rivestite in doghe di legno, l'illuminazione integrata nei controsoffitti e il verde, che porta un tocco di natura negli spazi di lavoro.`
   },

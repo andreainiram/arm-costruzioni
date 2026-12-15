@@ -58,48 +58,21 @@
   <!-- CHI SIAMO -->
   <section class="section" id="chi-siamo">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">Chi Siamo</span>
-        <h2 class="section-title">Un'impresa costruita sulla <span class="gold">fiducia</span></h2>
+      <div class="about-top">
+        <div class="section-header">
+          <span class="section-label">Chi Siamo</span>
+          <h2 class="section-title">Un'impresa costruita sulla <span class="gold">fiducia</span></h2>
+        </div>
+        <p class="lead">ARM Costruzioni nasce dalla passione per l'edilizia e dall'impegno verso la qualità senza compromessi.</p>
       </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="lead">ARM Costruzioni nasce dalla passione per l'edilizia e dall'impegno verso la qualità senza compromessi. Con oltre 35 anni di esperienza nel settore, abbiamo realizzato più di 100 progetti residenziali e commerciali che resistono alla prova del tempo.</p>
-          <p>Il nostro team di professionisti qualificati segue ogni progetto dalla progettazione alla consegna, garantendo rispetto dei tempi, dei costi e degli standard più elevati. Ogni cantiere è una storia di dedizione, competenza e rispetto per il cliente.</p>
-          <div class="about-values">
-            <div class="value-item">
-              <div class="value-dot"></div>
-              <div>
-                <strong>Qualità certificata</strong>
-                <span>Materiali selezionati e tecniche all'avanguardia</span>
-              </div>
-            </div>
-            <div class="value-item">
-              <div class="value-dot"></div>
-              <div>
-                <strong>Rispetto dei tempi</strong>
-                <span>Consegna puntuale</span>
-              </div>
-            </div>
-            <div class="value-item">
-              <div class="value-dot"></div>
-              <div>
-                <strong>Trasparenza totale</strong>
-                <span>Preventivi chiari, senza sorprese</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <div class="stat-number gold">35+</div>
-            <div class="stat-label">Anni di esperienza</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number gold">100+</div>
-            <div class="stat-label">Progetti completati</div>
-          </div>
-        </div>
+      <div class="about-stats">
+        <div class="about-stat"><span class="about-num">35+</span><span class="about-lab">Anni di<br>esperienza</span></div>
+        <div class="about-stat"><span class="about-num">100+</span><span class="about-lab">Progetti<br>completati</span></div>
+      </div>
+      <div class="about-values">
+        <div class="about-value"><span class="about-n">01</span><strong>Qualità certificata</strong><span>Materiali selezionati e tecniche all'avanguardia</span></div>
+        <div class="about-value"><span class="about-n">02</span><strong>Rispetto dei tempi</strong><span>Consegna puntuale</span></div>
+        <div class="about-value"><span class="about-n">03</span><strong>Trasparenza totale</strong><span>Preventivi chiari, senza sorprese</span></div>
       </div>
     </div>
   </section>
@@ -389,7 +362,7 @@
         if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
       });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.service-card, .project-card, .stat-card').forEach(el => {
+    document.querySelectorAll('.service-card, .about-stat, .about-value').forEach(el => {
       el.classList.add('fade-up');
       observer.observe(el);
     });
