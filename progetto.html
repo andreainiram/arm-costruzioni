@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Progetto — ARM Costruzioni</title>
+  <title>Progetto — ARM Costruzioni, impresa edile a Torino</title>
+  <meta name="description" id="metaDesc" content="Progetti realizzati da ARM Costruzioni, impresa edile di Torino: ville, residenze, uffici e ristrutturazioni.">
+  <link rel="canonical" id="canonical" href="https://arm-costruzioni.com/progetto.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ARM Costruzioni">
+  <meta property="og:title" id="ogTitle" content="Progetti — ARM Costruzioni">
+  <meta property="og:image" id="ogImage" content="https://arm-costruzioni.com/img/og-image.jpg">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -126,7 +135,15 @@
     if (idx === -1) location.replace('index.html#progetti');
     const p = PROJECTS[idx];
 
-    document.title = p.titolo + ' — ARM Costruzioni';
+    document.title = p.titolo + (p.luogo ? ' – ' + p.luogo : '') + ' | ARM Costruzioni';
+    const plain = (p.descrizione || '').replace(/\s+/g, ' ').trim();
+    document.getElementById('metaDesc').content = plain
+      ? (plain.length > 155 ? plain.slice(0, 152).replace(/\s+\S*$/, '').replace(/[.,;:]+$/, '') + '…' : plain)
+      : p.titolo + ': progetto di ARM Costruzioni, impresa edile di Torino.';
+    const pageUrl = 'https://arm-costruzioni.com/progetto.html?p=' + p.slug;
+    document.getElementById('canonical').href = pageUrl;
+    document.getElementById('ogTitle').content = p.titolo + ' — ARM Costruzioni';
+    if (p.foto) document.getElementById('ogImage').content = 'https://arm-costruzioni.com/' + projectImg(p, p.copertina || 1, false);
     document.getElementById('pjHeroImg').style.backgroundImage = projectBg(p, false);
     if (!p.foto) document.querySelector('.pj-hero').classList.add('no-photo');
     document.getElementById('pjTags').innerHTML = projectTags(p);

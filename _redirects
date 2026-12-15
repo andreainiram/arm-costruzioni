@@ -3,3 +3,6 @@ http://arm-costruzioni.it/*       https://arm-costruzioni.com/:splat  301!
 https://arm-costruzioni.it/*      https://arm-costruzioni.com/:splat  301!
 http://www.arm-costruzioni.it/*   https://arm-costruzioni.com/:splat  301!
 https://www.arm-costruzioni.it/*  https://arm-costruzioni.com/:splat  301!
+
+# Indirizzo Netlify -> dominio principale
+https://arm-costruzioni.netlify.app/*  https://arm-costruzioni.com/:splat  301!
