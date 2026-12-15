@@ -145,7 +145,11 @@
       ['Tipologia', PROJECT_LABELS[p.tipo]], ['Stato', PROJECT_LABELS[p.stato]]
     ].filter(f => f[1]);
     document.getElementById('pjFacts').innerHTML =
-      facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('');
+      facts.map(f => '<div><dt>' + f[0] + '</dt><dd>' +
+        (f[0] === 'Architetto' && p.architettoUrl
+          ? '<a href="' + esc(p.architettoUrl) + '" target="_blank" rel="noopener" class="pj-link">' + esc(f[1]) + ' &#8599;</a>'
+          : esc(f[1])) +
+        '</dd></div>').join('');
     if (!p.descrizione) document.querySelector('.pj-grid').classList.add('no-desc');
 
     // Galleria

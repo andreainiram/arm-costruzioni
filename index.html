@@ -225,11 +225,14 @@
             </div>
             <div>
               <strong>Email</strong>
-              <span>info@arm-costruzioni.com</span>
+              <span><a href="mailto:info@arm-costruzioni.com" class="contact-link">info@arm-costruzioni.com</a></span>
             </div>
           </div>
         </div>
-        <form class="contact-form" onsubmit="handleSubmit(event)">
+        <form class="contact-form" name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+          <input type="hidden" name="form-name" value="contatti">
+          <input type="hidden" name="subject" data-remove-prefix value="Nuova richiesta dal sito ARM Costruzioni">
+          <p class="form-hp" aria-hidden="true"><label>Non compilare: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="form-row">
             <div class="form-group">
               <label for="nome">Nome *</label>
@@ -254,6 +257,7 @@
               <option>Consulenza e Progettazione</option>
               <option>Impianti e Finiture</option>
               <option>Restauro e Recupero</option>
+              <option>Altro – Informazioni generali</option>
             </select>
           </div>
           <div class="form-group">
@@ -261,6 +265,7 @@
             <textarea id="messaggio" name="messaggio" rows="5" placeholder="Descrivi il tuo progetto..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-full">Invia richiesta</button>
+          <p class="form-status" id="formStatus" role="status" hidden></p>
         </form>
       </div>
     </div>
@@ -315,16 +320,32 @@
       });
     });
 
-    function handleSubmit(e) {
+    // Invio del modulo tramite Netlify Forms (le notifiche email si impostano su Netlify)
+    async function handleSubmit(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      btn.textContent = 'Messaggio inviato!';
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const status = document.getElementById('formStatus');
       btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = 'Invia richiesta';
-        btn.disabled = false;
-        e.target.reset();
-      }, 3000);
+      btn.textContent = 'Invio in corso...';
+      status.hidden = true;
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Grazie! Abbiamo ricevuto la tua richiesta e ti risponderemo al più presto.';
+      } catch (err) {
+        status.className = 'form-status err';
+        status.innerHTML = 'Invio non riuscito. Riprova oppure scrivici a <a href="mailto:info@arm-costruzioni.com">info@arm-costruzioni.com</a>.';
+      }
+      status.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Invia richiesta';
     }
 
     // Project grid (dati in projects.js)

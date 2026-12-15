@@ -8,6 +8,7 @@
  *   foto        quante foto ci sono in img/progetti/<slug>/ (01.jpg, 02.jpg, ...). 0 = nessuna foto
  *   copertina   numero della foto da usare come copertina (default 1)
  *   anno, luogo, architetto, cliente, descrizione
+ *   architettoUrl  (facoltativo) sito dell'architetto: il nome diventa un link
  *               lasciare "" per nascondere il campo nella pagina
  *               (descrizione: separare i paragrafi con una riga vuota)
  */
@@ -37,17 +38,20 @@ window.PROJECTS = [
     descrizione: ""
   },
   {
-    slug: "borgata-bessen-basso",
-    titolo: "Borgata Bessen Basso",
+    slug: "villa-bessen-basso",
+    titolo: "Villa Bessen Basso",
     tipo: "residenziale",
     stato: "consegnato",
     foto: 6,
     copertina: 1,
-    anno: "",
-    luogo: "",
-    architetto: "",
-    cliente: "",
-    descrizione: ""
+    anno: "Consegna 2025",
+    luogo: "Bessen Bas, Sauze di Cesana (TO)",
+    architetto: "CoutanStudio Architetti",
+    architettoUrl: "https://www.coutanstudio.eu/chi-siamo/",
+    cliente: "Privato",
+    descrizione: `Costruzione completa di una baita a Bessen Bas, nel comune di Sauze di Cesana, a partire dalle fondamenta.
+
+Abbiamo realizzato l'intera struttura, tutti gli impianti, gli allacciamenti alla rete fognaria e gli interni, consegnando un'abitazione finita in ogni dettaglio, in pietra e legno come vuole la tradizione alpina.`
   },
   {
     slug: "villa-san-vito-torino",
@@ -56,11 +60,13 @@ window.PROJECTS = [
     stato: "consegnato",
     foto: 10,
     copertina: 1,
-    anno: "",
-    luogo: "Torino",
-    architetto: "",
-    cliente: "",
-    descrizione: ""
+    anno: "Consegna 2023",
+    luogo: "Torino, collina di San Vito",
+    architetto: "Alessandra Formato Architetto",
+    cliente: "Privato",
+    descrizione: `Ristrutturazione completa di una villa sulla collina torinese di San Vito, ripensata per accogliere una famiglia cresciuta da due a quattro persone.
+
+L'intervento ha riguardato l'intero edificio: struttura, coperture, impianti e tutti gli interni sono stati rifatti, restituendo una casa nuova negli spazi e nelle prestazioni, immersa nel verde e affacciata sulla città.`
   },
   {
     slug: "ilmed",
@@ -110,11 +116,14 @@ Completano gli ambienti il guardaroba con armadietti personali, le pareti rivest
     stato: "in-corso",
     foto: 2,
     copertina: 1,
-    anno: "",
-    luogo: "",
-    architetto: "",
-    cliente: "",
-    descrizione: ""
+    anno: "Inizio 2026",
+    luogo: "Sauze di Cesana (TO)",
+    architetto: "CoutanStudio Architetti",
+    architettoUrl: "https://www.coutanstudio.eu/chi-siamo/",
+    cliente: "Privato",
+    descrizione: `Trasformazione di un ex hotel in una residenza di lusso a Sauze di Cesana.
+
+Il progetto prevede la realizzazione di 20 appartamenti privati, una SPA, il parcheggio auto e altri servizi dedicati ai residenti, in un edificio che unisce pietra e legno al paesaggio di montagna.`
   }
 ];
 
