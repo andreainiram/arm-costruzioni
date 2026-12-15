@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note legali — ARM Costruzioni</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-legal">
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96" fill="none">
+          <polygon points="50,6 94,91 6,91" stroke="#C4982A" stroke-width="5" fill="none" stroke-linejoin="miter"/>
+          <line x1="21" y1="63" x2="79" y2="63" stroke="#C4982A" stroke-width="5"/>
+          <line x1="50" y1="63" x2="50" y2="91" stroke="#C4982A" stroke-width="5"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">ARM</span>
+          <span class="logo-sub">COSTRUZIONI</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#chi-siamo">Chi Siamo</a></li>
+        <li><a href="index.html#progetti">Progetti</a></li>
+        <li><a href="index.html#servizi">Servizi</a></li>
+        <li><a href="index.html#contatti" class="nav-cta">Contattaci</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <main class="legal">
+    <div class="container legal-container">
+      <span class="section-label">Condizioni d'uso del sito</span>
+      <h1 class="legal-title">Note legali</h1>
+      <p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026</p>
+
+<h2>Informazioni sull'impresa</h2>
+<p><strong>ARM Costruzioni</strong><br>
+P.IVA 09579810012<br>
+Sede legale: Corso Re Umberto 54, 10128 Torino<br>
+Sede operativa: Via Monte di Pietà 1, 10121 Torino<br>
+Email: <a href="mailto:info@arm-costruzioni.com">info@arm-costruzioni.com</a> &middot; Tel. <a href="tel:+390110205378">011 0205378</a></p>
+
+<h2>Contenuti del sito</h2>
+<p>Le informazioni pubblicate su questo sito hanno scopo esclusivamente informativo e di presentazione dell'attività di ARM Costruzioni. Non costituiscono offerta al pubblico né proposta contrattuale: tempi, costi e caratteristiche di ogni intervento sono definiti solo nei preventivi e nei contratti sottoscritti.</p>
+<p>Pur curando con attenzione i contenuti, ARM Costruzioni non garantisce che siano sempre completi e aggiornati e si riserva di modificarli in qualsiasi momento senza preavviso.</p>
+
+<h2>Render e immagini dei progetti</h2>
+<p>I render e le immagini dei progetti in corso sono rappresentazioni indicative, non vincolanti: il risultato finale può differire per materiali, colori, finiture e arredi. Le fotografie dei lavori consegnati mostrano interventi realizzati da ARM Costruzioni; arredi e complementi possono essere stati scelti dai committenti.</p>
+<p>Architetti, progettisti e committenti citati nelle schede dei progetti sono indicati a titolo di riconoscimento del loro lavoro.</p>
+
+<h2>Proprietà intellettuale</h2>
+<p>Testi, fotografie, render, logo e grafica del sito sono di proprietà di ARM Costruzioni o dei rispettivi autori, e sono protetti dalla normativa sul diritto d'autore. Non è consentito copiarli, modificarli o riutilizzarli, in tutto o in parte, senza autorizzazione scritta.</p>
+
+<h2>Link ad altri siti</h2>
+<p>Il sito può contenere link a siti di terzi (ad esempio quelli degli architetti con cui collaboriamo). ARM Costruzioni non è responsabile dei loro contenuti né delle loro politiche sulla privacy.</p>
+
+<h2>Legge applicabile</h2>
+<p>L'uso del sito è regolato dalla legge italiana.</p>
+
+<p>Vedi anche: <a href="privacy.html">Privacy Policy</a> &middot; <a href="cookie.html">Cookie Policy</a></p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="footer-logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 96" fill="none">
+            <polygon points="50,6 94,91 6,91" stroke="#C4982A" stroke-width="5" fill="none" stroke-linejoin="miter"/>
+            <line x1="21" y1="63" x2="79" y2="63" stroke="#C4982A" stroke-width="5"/>
+            <line x1="50" y1="63" x2="50" y2="91" stroke="#C4982A" stroke-width="5"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-name">ARM</span>
+            <span class="logo-sub">COSTRUZIONI</span>
+          </div>
+        </a>
+        <nav class="footer-nav">
+          <a href="index.html#chi-siamo">Chi Siamo</a>
+          <a href="index.html#progetti">Progetti</a>
+          <a href="index.html#servizi">Servizi</a>
+          <a href="index.html#contatti">Contatti</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ARM Costruzioni. Tutti i diritti riservati.</p>
+        <p>P.IVA 09579810012 &middot; Sede legale: Corso Re Umberto 54, 10128 Torino</p>
+      </div>
+      <p class="footer-legal"><a href="privacy.html">Privacy Policy</a> &middot; <a href="cookie.html">Cookie Policy</a> &middot; <a href="note-legali.html">Note legali</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => { links.classList.toggle('open'); toggle.classList.toggle('open'); });
+  </script>
+</body>
+</html>
