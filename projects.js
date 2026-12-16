@@ -148,8 +148,8 @@ window.projectTags = function (p) {
 
 // Sfondo di riserva per i progetti ancora senza foto
 window.PROJECT_FALLBACK = [
-  "#2a2a1e,#3a3020", "#1e2a2a,#1a2830", "#2a1e1e,#301e20", "#1e2220,#202a22",
-  "#28221a,#2a2820", "#1a2028,#202028", "#262019,#33291a", "#1d2326,#26303a"
+  "#3E4044,#4B4D52", "#393B3F,#45474C", "#414347,#4E5055", "#3B3D41,#484A4F",
+  "#404246,#4C4E53", "#3A3C40,#46484D", "#3F4145,#4A4C51", "#3C3E42,#494B50"
 ];
 window.projectBg = function (p, thumb) {
   if (p.foto > 0) return "url('" + window.projectImg(p, p.copertina || 1, thumb) + "')";
