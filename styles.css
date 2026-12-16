@@ -98,20 +98,25 @@ img { max-width: 100%; display: block; }
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
+/* Sfondo con lucentezze morbide: riflessi chiari e un alone dorato */
 .hero-bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 60% 50%, rgba(255,255,255,0.045) 0%, transparent 70%),
-    linear-gradient(180deg, #303135 0%, #26272A 100%);
+    radial-gradient(ellipse 55% 45% at 78% 18%, rgba(255,255,255,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 12% 88%, rgba(196,152,42,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255,255,255,0.035) 0%, transparent 75%),
+    linear-gradient(160deg, #35363A 0%, #2C2D30 45%, #232427 100%);
 }
+/* Riflesso diagonale che scorre lentamente */
 .hero-bg::after {
   content: '';
   position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.055) 48%, rgba(255,255,255,0.02) 52%, transparent 65%);
+  background-size: 250% 100%;
+  animation: heroSheen 14s ease-in-out infinite alternate;
 }
+@keyframes heroSheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-bg::after { animation: none; background-position: 50% 0; } }
 .hero-content {
   position: relative; z-index: 1;
   padding: 120px 24px 100px;
