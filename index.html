@@ -434,6 +434,37 @@
       el.classList.add('fade-up');
       observer.observe(el);
     });
+
+    // Numeri di Chi Siamo (35+, 100+) che scorrono da 0 quando entrano nello schermo
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = document.querySelectorAll('.about-num');
+    if (!reduceMotion && counters.length) {
+      const countUp = (el) => {
+        const target = parseInt(el.dataset.target, 10), suffix = el.dataset.suffix;
+        const duration = 1800, start = performance.now();
+        const step = (now) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (t < 1) requestAnimationFrame(step); else el.style.minWidth = '';
+        };
+        requestAnimationFrame(step);
+      };
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { countUp(e.target); countObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(el => {
+        const m = el.textContent.trim().match(/^(\d+)(.*)$/);
+        if (!m) return;
+        el.style.minWidth = el.offsetWidth + 'px';   // larghezza fissa: il testo accanto non si sposta
+        el.dataset.target = m[1];
+        el.dataset.suffix = m[2];
+        el.textContent = '0' + m[2];
+        countObserver.observe(el);
+      });
+    }
   </script>
 
 </body>
